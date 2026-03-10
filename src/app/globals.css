@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0A0E1A;
+  --foreground: #F9FAFB;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+
+/* Selection */
+::selection { background: rgba(0, 212, 255, 0.25); color: #F9FAFB; }
+
+/* Glow utilities */
+@layer utilities {
+  .glow-accent { box-shadow: 0 0 20px rgba(0, 212, 255, 0.25), 0 0 60px rgba(0, 212, 255, 0.08); }
+  .glow-accent-sm { box-shadow: 0 0 10px rgba(0, 212, 255, 0.20); }
+  .glow-purple { box-shadow: 0 0 20px rgba(124, 58, 237, 0.30); }
+  .text-glow { text-shadow: 0 0 30px rgba(0, 212, 255, 0.50); }
+  .border-glow { border-color: rgba(0, 212, 255, 0.50) !important; }
+  .shimmer-bg {
+    background: linear-gradient(90deg, #1C2333 25%, #252D3D 50%, #1C2333 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+  }
+}
+
+/* Animated grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
