@@ -22,8 +22,9 @@ export async function POST(req: NextRequest) {
     let pageName = brand.page_name
     let pageId = brand.page_id
 
-    if (use_mock || process.env.NODE_ENV === 'development') {
-      // Use mock data in development
+    // Always use mock on Vercel (Playwright can't run in serverless)
+    const isVercel = !!process.env.VERCEL
+    if (use_mock || process.env.NODE_ENV === 'development' || isVercel) {
       ads = getMockAds(brand.page_name, 25 + Math.floor(Math.random() * 15))
     } else {
       // Real scrape

@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(req: NextRequest) {
+  // Playwright can't run on Vercel serverless — tell client to use browser print
+  if (process.env.VERCEL) {
+    return NextResponse.json(
+      { error: 'PDF export is not available on the hosted version. Use the Print button (Ctrl+P) in your browser instead.' },
+      { status: 501 }
+    )
+  }
+
   try {
     const { brand_id } = await req.json()
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
